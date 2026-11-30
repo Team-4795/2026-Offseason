@@ -11,7 +11,7 @@ import frc.robot.generated.TunerConstants;
 
 public class DriveConstants {
   // TODO: guessed numbers
-  public static final PIDConstants translationPIDConstants = new PIDConstants(1.5, 0, 0);
+  public static final PIDConstants translationPIDConstants = new PIDConstants(12.0, 0, 0);
   public static final PIDConstants rotationPIDConstants = new PIDConstants(15, 0, 0);
 
   public static final double kSteerMaxV = 6.0; // rps
@@ -19,8 +19,8 @@ public class DriveConstants {
   public static final double kDriveMaxV = TunerConstants.kSpeedAt12Volts.baseUnitMagnitude();
   public static final double kDriveMaxA = 2.0;
 
-  public static final double kDriveFeedforward = 0.25;
-  public static final double kSteerFeedforward = 2;
+  public static final double kDriveFeedforward = 50000.0;
+  public static final double kSteerFeedforward = 200.0;
 
   public static final double rotationTolerance = 0.001;
   public static final double translationTolerance = 0.02;
