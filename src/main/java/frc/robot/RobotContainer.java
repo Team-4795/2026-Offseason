@@ -30,6 +30,7 @@ import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.effector.*;
 import frc.robot.subsystems.pivot.Pivot;
 import frc.robot.subsystems.pivot.PivotIO;
+import frc.robot.subsystems.pivot.PivotIOReal;
 import frc.robot.subsystems.pivot.PivotIOSim;
 import frc.robot.subsystems.stateManager.StateManager;
 import frc.robot.subsystems.stateManager.StateManager.ScoringMode;
@@ -103,11 +104,9 @@ public class RobotContainer {
         //         new ModuleIOSim(TunerConstants.FrontRight),
         //         new ModuleIOSim(TunerConstants.BackLeft),
         //         new ModuleIOSim(TunerConstants.BackRight));
-        // pivot = Pivot.initialize(new PivotIOReal());
-        // elevator = Elevator.initialize(new ElevatorIOTalonFX());
-        pivot = Pivot.initialize(new PivotIOSim());
-        elevator = Elevator.initialize(new ElevatorIOSim());
-        effector = Effector.initialize(new EffectorIOSim());
+        pivot = Pivot.initialize(new PivotIOReal());
+        elevator = Elevator.initialize(new ElevatorIOTalonFX());
+        effector = Effector.initialize(new EffectorIOReal());
         stateManager = StateManager.initialize();
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
@@ -130,7 +129,7 @@ public class RobotContainer {
 
         VisionIO[] cams = {new VisionIOReal(0), new VisionIOReal(1), new VisionIOReal(2)};
         vision = new Vision(cams);
-        // vision = Vision.initialize(new VisionIOSim());
+        // vision = new Vision(new VisionIO[] {});
         break;
 
       case SIM:
@@ -272,20 +271,12 @@ public class RobotContainer {
     incrementScoringLevel.onTrue(Commands.runOnce(() -> stateManager.incrementScoringLevel()));
     decrementScoringLevel.onTrue(Commands.runOnce(() -> stateManager.decrementScoringLevel()));
 
-    intakeOverride.whileTrue(AutoCommands.runEffector());
-    outtakeOverride.whileTrue(AutoCommands.reverseEffector());
-
-    // elevator.setDefaultCommand(
-    //     Commands.run(() -> elevator.setGoal(m_operatorController.getRightX()), elevator));
-    // m_driverController.a().whileTrue(Commands.run(() -> elevator.setGoal(2), elevator));
-
-    // m_driverController.a().onTrue(Commands.runOnce(() -> effector.debugToggleHasGamepiece()));
-
-    // m_driverController
-    //     .a()
-    //     .onTrue(
-    //         Commands.parallel(AutoCommands.elevatorToSetpoint(),
-    // AutoCommands.pivotToSetpoint()));
+    m_driverController
+        .povDown()
+        .onTrue(
+            Commands.parallel(
+                Commands.runOnce(() -> elevator.configure()),
+                Commands.runOnce(() -> pivot.configure())));
   }
 
   /**

@@ -11,7 +11,6 @@ import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusCode;
 import frc.robot.Constants;
 import java.util.ArrayList;
-import java.util.Set;
 import java.util.function.Supplier;
 
 public class PhoenixUtil {
@@ -28,14 +27,5 @@ public class PhoenixUtil {
       var error = command.get();
       if (error.isOK()) break;
     }
-  }
-
-  /** Refresh all StatusSignals at once for optimization (based on 6328's code) */
-  public static void addSignals(BaseStatusSignal... signal) {
-    signals.addAll(Set.of(signal));
-  }
-
-  public static void refreshAll() {
-    // if (isReal) BaseStatusSignal.refreshAll(signals);
   }
 }

@@ -11,6 +11,7 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.LoggedTunableNumber;
 import frc.robot.util.PhoenixUtil;
 
 public class PivotIOReal implements PivotIO {
@@ -22,7 +23,7 @@ public class PivotIOReal implements PivotIO {
    * add configure method (for tuning)
    */
 
-  private final TalonFX motor = new TalonFX(PivotConstants.CAN_ID_1);
+  private final TalonFX motor = new TalonFX(PivotConstants.MOTOR_CAN_ID);
   private TalonFXConfiguration configs = new TalonFXConfiguration();
 
   private final PositionTorqueCurrentFOC m_request =
@@ -38,31 +39,20 @@ public class PivotIOReal implements PivotIO {
   private final StatusSignal<Double> setpointPos = motor.getClosedLoopReference();
   private final StatusSignal<Double> setpointVel = motor.getClosedLoopReferenceSlope();
 
+  private final LoggedTunableNumber KP = new LoggedTunableNumber("Pivot/kP", PivotConstants.kP);
+  private final LoggedTunableNumber KI = new LoggedTunableNumber("Pivot/kI", PivotConstants.kI);
+  private final LoggedTunableNumber KD = new LoggedTunableNumber("Pivot/kD", PivotConstants.kD);
+  private final LoggedTunableNumber KG = new LoggedTunableNumber("Pivot/kG", PivotConstants.kG);
+  private final LoggedTunableNumber KA = new LoggedTunableNumber("Pivot/kA", PivotConstants.kA);
+  private final LoggedTunableNumber KS = new LoggedTunableNumber("Pivot/kS", PivotConstants.kS);
+  private final LoggedTunableNumber KV = new LoggedTunableNumber("Pivot/kV", PivotConstants.kV);
+
   public PivotIOReal() {
     BaseStatusSignal.setUpdateFrequencyForAll(
         50, position, velocity, voltage, current, setpointPos, setpointVel);
-    PhoenixUtil.addSignals(position, velocity, voltage, current, setpointPos, setpointVel);
 
     // these are not that important but good to have
-    configs.Audio.BeepOnBoot = true;
-    configs.Audio.BeepOnConfig = true;
-
-    // THESE ARE VERY IMPORTANT
-    configs.CurrentLimits.StatorCurrentLimit = PivotConstants.STATOR_CURRENT_LIMIT;
-    configs.CurrentLimits.SupplyCurrentLimit = PivotConstants.SUPPLY_CURRENT_LIMIT;
-    configs.Feedback.SensorToMechanismRatio = PivotConstants.GEARING;
-
-    configs.Slot0.kP = PivotConstants.kP;
-    configs.Slot0.kI = PivotConstants.kI;
-    configs.Slot0.kD = PivotConstants.kD;
-    configs.Slot0.kA = PivotConstants.kA;
-    configs.Slot0.kG = PivotConstants.kG;
-    configs.Slot0.kS = PivotConstants.kS;
-    configs.Slot0.kV = PivotConstants.kV;
-
-    configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-
-    PhoenixUtil.tryUntilOk(5, () -> motor.getConfigurator().apply(configs));
+    configure();
   }
 
   @Override
@@ -88,7 +78,7 @@ public class PivotIOReal implements PivotIO {
 
   @Override
   public void updateInputs(PivotIOInputs inputs) {
-    // BaseStatusSignal.refreshAll(position, velocity, voltage, current, setpointPos, setpointVel);
+    BaseStatusSignal.refreshAll(position, velocity, voltage, current, setpointPos, setpointVel);
     inputs.velocity = velocity.getValueAsDouble();
     inputs.current = current.getValueAsDouble();
     inputs.goal = goal;
@@ -96,5 +86,28 @@ public class PivotIOReal implements PivotIO {
     inputs.voltage = voltage.getValueAsDouble();
     inputs.setpointPos = setpointPos.getValueAsDouble();
     inputs.setpointVel = setpointVel.getValueAsDouble();
+  }
+
+  @Override
+  public void configure() {
+    configs.Audio.BeepOnBoot = true;
+    configs.Audio.BeepOnConfig = true;
+
+    // THESE ARE VERY IMPORTANT
+    configs.CurrentLimits.StatorCurrentLimit = PivotConstants.STATOR_CURRENT_LIMIT;
+    configs.CurrentLimits.SupplyCurrentLimit = PivotConstants.SUPPLY_CURRENT_LIMIT;
+    configs.Feedback.SensorToMechanismRatio = PivotConstants.GEARING;
+
+    configs.Slot0.kP = KP.getAsDouble();
+    configs.Slot0.kI = KI.getAsDouble();
+    configs.Slot0.kD = KD.getAsDouble();
+    configs.Slot0.kA = KA.getAsDouble();
+    configs.Slot0.kG = KG.getAsDouble();
+    configs.Slot0.kS = KS.getAsDouble();
+    configs.Slot0.kV = KV.getAsDouble();
+
+    configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+
+    PhoenixUtil.tryUntilOk(5, () -> motor.getConfigurator().apply(configs));
   }
 }

@@ -31,6 +31,10 @@ public class Elevator extends SubsystemBase {
     return false;
   }
 
+  public void configure() {
+    elevatorIO.configure();
+  }
+
   @Override
   public void periodic() {
     elevatorIO.updateInputs(inputs);

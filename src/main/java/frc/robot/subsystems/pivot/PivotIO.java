@@ -31,4 +31,6 @@ public interface PivotIO {
   }
 
   public default void updateMotionProfile() {}
+
+  public default void configure() {}
 }

@@ -1,7 +1,7 @@
 package frc.robot.subsystems.effector;
 
 public class EffectorConstants {
-  public static final int CAN_ID = 11;
+  public static final int CAN_ID = 41;
 
   public static final int FREE_CURRENT_LIMIT = 60;
   public static final int STALL_CURRENT_LIMIT = 30;

@@ -40,6 +40,10 @@ public class Pivot extends SubsystemBase {
     return false;
   }
 
+  public void configure() {
+    io.configure();
+  }
+
   @Override
   public void periodic() {
     io.updateInputs(inputs);

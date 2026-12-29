@@ -1,8 +1,8 @@
 package frc.robot.subsystems.Elevator;
 
 public class ElevatorConstants {
-  public static final int CAN_ID_LEFT = 0;
-  public static final int CAN_ID_RIGHT = 0;
+  public static final int CAN_ID_LEFT = 21;
+  public static final int CAN_ID_RIGHT = 22;
 
   public static final double STATOR_CURRENT_LIMIT = 60; // increase as needed later
   public static final double SUPPLY_CURRENT_LIMIT = 50;
@@ -28,8 +28,8 @@ public class ElevatorConstants {
   public static final double MM_V = 0;
   public static final double MM_A = 0;
 
-  public static final double MAX_V = 0;
-  public static final double MAX_A = 0;
+  // public static final double MAX_V = 0;
+  // public static final double MAX_A = 0;
   public static final double MIN_HEIGHT = 0.1;
   public static final double MAX_HEIGHT = 5.0;
 
