@@ -2,11 +2,15 @@ package frc.robot.subsystems.pivot;
 
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusSignal;
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
 import com.ctre.phoenix6.controls.VoltageOut;
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.SensorDirectionValue;
+
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
@@ -24,6 +28,7 @@ public class PivotIOReal implements PivotIO {
    */
 
   private final TalonFX motor = new TalonFX(PivotConstants.MOTOR_CAN_ID);
+  private final CANcoder encoder = new CANcoder(PivotConstants.ENCODER_CAN_ID);
   private TalonFXConfiguration configs = new TalonFXConfiguration();
 
   private final PositionTorqueCurrentFOC m_request =
@@ -51,8 +56,13 @@ public class PivotIOReal implements PivotIO {
     BaseStatusSignal.setUpdateFrequencyForAll(
         50, position, velocity, voltage, current, setpointPos, setpointVel);
 
-    // these are not that important but good to have
-    configure();
+    configure(); // configure motor
+
+    // configure cancoder
+    CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
+    encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
+    encoderConfig.MagnetSensor.MagnetOffset = PivotConstants.ENCODER_OFFSET;
+    encoder.getConfigurator().apply(encoderConfig);
   }
 
   @Override

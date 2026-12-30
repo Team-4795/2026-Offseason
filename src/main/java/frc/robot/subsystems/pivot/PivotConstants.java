@@ -2,6 +2,7 @@ package frc.robot.subsystems.pivot;
 
 public final class PivotConstants {
   public static final int MOTOR_CAN_ID = 31;
+  public static final int ENCODER_CAN_ID = 32;
 
   public static final double SUPPLY_CURRENT_LIMIT = 60; // placeholders
   public static final double STATOR_CURRENT_LIMIT = 60;
@@ -12,6 +13,8 @@ public final class PivotConstants {
   public static final double STOW_ANGLE = 0.01;
 
   public static final double GEARING = 1.0 / 8;
+
+  public static final double ENCODER_OFFSET = 0.0;
 
   public static final double kP = 0.0;
   public static final double kI = 0.0;
